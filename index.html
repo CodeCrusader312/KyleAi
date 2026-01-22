@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KyleAI - Website Feedback Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="welcome-container">
+            <div class="welcome-header">
+                <div class="welcome-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1>KyleAI</h1>
+                <p class="subtitle">Website Feedback Assistant</p>
+            </div>
+            
+            <div class="welcome-box">
+                <div class="welcome-text">
+                    <h2><i class="fas fa-comment-dots"></i> Help Us Improve!</h2>
+                    <p>Hi there! 👋 My creator <strong>Keifer</strong> is testing a new website concept and needs your honest feedback!</p>
+                    <p>I'm here to ask you 10 quick questions about your thoughts. This will help make the website more user-friendly and fun! 🎯</p>
+                </div>
+                
+                <div class="access-section">
+                    <div class="access-label">
+                        <i class="fas fa-key"></i>
+                        <span>Access Code:</span>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="passwordInput" placeholder="Enter the secret code..." autocomplete="off">
+                        <div class="input-border"></div>
+                    </div>
+                    
+                    <div class="hint">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Hint: Keifer's middle name</span>
+                    </div>
+                </div>
+                
+                <button id="loginBtn" class="start-button">
+                    <span class="btn-text">
+                        <i class="fas fa-play-circle"></i> Start Feedback Session
+                    </span>
+                    <span class="btn-sparkle"></span>
+                </button>
+                
+                <div id="passwordError" class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Oops! Wrong code. Try: <strong>Kimpa-oy</strong></span>
+                </div>
+            </div>
+            
+            <div class="welcome-footer">
+                <div class="footer-note">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Your responses are private and will help improve user experience!</span>
+                </div>
+                <div class="footer-stats">
+                    <span class="stat"><i class="fas fa-users"></i> 50+ testers helped</span>
+                    <span class="stat"><i class="fas fa-star"></i> 4.9/5 satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="chatScreen" class="screen">
+        <div class="chat-container">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="avatar">
+                        <div class="avatar-img-wrapper">
+                            <img id="botAvatar" src="images/Smiling 2.png" alt="KyleAI">
+                            <div class="avatar-sparkle"></div>
+                        </div>
+                        <div class="online-dot"></div>
+                    </div>
+                    <div class="bot-info">
+                        <h1>KyleAI <span class="version">Assistant</span></h1>
+                        <p class="bot-tagline">Website Feedback Helper</p>
+                        <div class="bot-status">
+                            <span class="status-dot"></span>
+                            <span>Ready to listen! 👂</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="progress-container">
+                        <div class="progress-label">Progress: <span id="progressText">0/10</span></div>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="time-counter">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">2 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="chat-messages"></div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <span>KyleAI is thinking...</span>
+                </div>
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Type your answer here... (Press Enter to send)" 
+                        rows="1"
+                        disabled
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="send-text">Send</span>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="hint-text">
+                        <i class="fas fa-heart"></i>
+                        Your honest feedback helps us improve!
+                    </span>
+                    <span class="char-count" id="charCount">0/300</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div id="thankyouModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> Feedback Complete! 🎉</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="celebration">
+                    <div class="confetti"></div>
+                    <h3>Thank You So Much! 💝</h3>
+                    <p>You've completed all 10 questions! Keifer will be thrilled with your thoughtful responses!</p>
+                    
+                    <div class="secret-codes">
+                        <div class="codes-title">
+                            <i class="fas fa-gift"></i>
+                            <h4>Your Special Codes:</h4>
+                        </div>
+                        <div class="codes-container">
+                            <div id="binaryCodesList"></div>
+                        </div>
+                        <p class="codes-note">Show these codes to Keifer to see his reactions to your answers! 😉</p>
+                    </div>
+                    
+                    <div class="fun-fact">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>Your feedback will help make the website more user-friendly for everyone!</p>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="copyCodesBtn" class="modal-btn">
+                        <i class="fas fa-copy"></i> Copy All Codes
+                    </button>
+                    <button id="finishBtn" class="modal-btn primary">
+                        <i class="fas fa-check"></i> All Done!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cute Background Elements -->
+    <div class="cute-bg">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+        <div class="heart heart-1">❤️</div>
+        <div class="heart heart-2">💖</div>
+        <div class="star star-1">⭐</div>
+        <div class="star star-2">🌟</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
